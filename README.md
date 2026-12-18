@@ -31,6 +31,10 @@ Each server comes with its price a month in US dollars and in its own currency, 
 The same searches without MCP: `GET https://infracircle.dev/api/v1/servers?min_cores=16&min_ram_gb=128&regions=Europe&max_price_usd=200`
 and `GET https://infracircle.dev/api/v1/providers/<name>`. OpenAPI spec: https://infracircle.dev/api/v1/openapi.json. Docs: https://infracircle.dev/docs/api
 
+## The skill
+
+`skills/infracircle/SKILL.md` lets Claude or any agent that reads skills search the same servers through the API or the MCP server.
+
 ## The code
 
 `server.py` is the server that answers at that URL: Python's standard library only. To run your own on a copy of the data:
