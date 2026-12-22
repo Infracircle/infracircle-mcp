@@ -1,0 +1,20 @@
+{
+  "name": "infracircle",
+  "interface": {
+    "displayName": "infracircle"
+  },
+  "plugins": [
+    {
+      "name": "infracircle",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/waynehamadi/infracircle-mcp.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

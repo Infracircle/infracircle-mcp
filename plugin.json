@@ -1,0 +1,47 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "infracircle",
+  "version": "1.0.0",
+  "description": "Find the best bare metal server: prices, specs, locations and provider ratings of dedicated servers.",
+  "author": {
+    "name": "infracircle",
+    "email": "wayne@infracircle.dev",
+    "url": "https://infracircle.dev"
+  },
+  "homepage": "https://infracircle.dev/docs/mcp",
+  "repository": "https://github.com/waynehamadi/infracircle-mcp",
+  "license": "MIT",
+  "keywords": [
+    "bare-metal",
+    "dedicated-servers",
+    "servers",
+    "hosting",
+    "mcp"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "infracircle",
+        "shortDescription": "Compare bare metal servers",
+        "developerName": "infracircle",
+        "category": "Developer Tools",
+        "capabilities": [
+          "Find bare metal servers by specs, budget and place",
+          "Show a hosting provider's rating, uptime and servers"
+        ],
+        "websiteURL": "https://infracircle.dev",
+        "supportURL": "https://infracircle.dev/docs#talk-to-us",
+        "privacyPolicyURL": "https://infracircle.dev/docs/privacy",
+        "termsOfServiceURL": "https://infracircle.dev/docs/terms",
+        "defaultPrompt": [
+          "Find a dedicated server in Europe with 16 cores for under $200 a month.",
+          "What's the cheapest bare metal server with 128 GB of RAM?",
+          "Is Hetzner a reliable dedicated server provider?"
+        ],
+        "brandColor": "#185C37",
+        "composerIcon": "./assets/logo.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  }
+}
