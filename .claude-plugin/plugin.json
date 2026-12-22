@@ -9,5 +9,12 @@
   "homepage": "https://infracircle.dev/docs/mcp",
   "repository": "https://github.com/waynehamadi/infracircle-mcp",
   "license": "MIT",
-  "keywords": ["bare-metal", "dedicated-servers", "servers", "hosting", "mcp"]
+  "keywords": [
+    "bare-metal",
+    "dedicated-servers",
+    "servers",
+    "hosting",
+    "mcp"
+  ],
+  "privacyPolicyUrl": "https://infracircle.dev/docs/privacy"
 }
