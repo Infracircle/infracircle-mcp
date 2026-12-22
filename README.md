@@ -2,13 +2,15 @@
 
 Find the best bare metal server from your AI assistant. [infracircle](https://infracircle.dev) lists the dedicated servers of thousands
 of providers with their monthly price, CPU, cores, RAM, storage, transfer, location, and each provider's rating and reliability. This
-server lets Claude, Cursor, VS Code or any MCP client search them.
+server lets Claude, Gemini, Cursor, VS Code or any MCP client search them.
 
 **URL:** `https://infracircle.dev/mcp` (Streamable HTTP). No key, no account. Docs: https://infracircle.dev/docs/mcp
 
 ## Add it
 
-- **Claude Code:** `claude mcp add --transport http infracircle https://infracircle.dev/mcp`
+- **Claude Code plugin** (the server and the skill): `/plugin install infracircle --marketplace waynehamadi/infracircle-mcp`
+- **Claude Code, the server alone:** `claude mcp add --transport http infracircle https://infracircle.dev/mcp`
+- **Gemini CLI extension** (the server and the skill): `gemini extensions install https://github.com/waynehamadi/infracircle-mcp`
 - **Claude.ai and Claude Desktop:** Settings > Connectors > Add custom connector, URL `https://infracircle.dev/mcp`
 - **Cursor** (`~/.cursor/mcp.json`): `{"mcpServers": {"infracircle": {"url": "https://infracircle.dev/mcp"}}}`
 - **VS Code** (`.vscode/mcp.json`): `{"servers": {"infracircle": {"type": "http", "url": "https://infracircle.dev/mcp"}}}`

@@ -1,0 +1,10 @@
+{
+  "name": "infracircle",
+  "version": "1.0.0",
+  "description": "Find the best bare metal server: prices, specs, locations and provider ratings of dedicated servers.",
+  "mcpServers": {
+    "infracircle": {
+      "httpUrl": "https://infracircle.dev/mcp"
+    }
+  }
+}
