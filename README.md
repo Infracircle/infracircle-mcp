@@ -8,12 +8,12 @@ server lets Claude, Gemini, Cursor, VS Code or any MCP client search them.
 
 ## Add it
 
-- **Claude Code plugin** (the server and the skill): `/plugin install infracircle --marketplace waynehamadi/infracircle-mcp`
+- **Claude Code plugin** (the server and the skill): `/plugin install infracircle --marketplace Infracircle/infracircle-mcp`
 - **Claude Code, the server alone:** `claude mcp add --transport http infracircle https://infracircle.dev/mcp`
-- **Gemini CLI extension** (the server and the skill): `gemini extensions install https://github.com/waynehamadi/infracircle-mcp`
-- **Codex plugin** (the server and the skill): `codex plugin marketplace add waynehamadi/infracircle-mcp`, then `codex plugin add infracircle@infracircle`
-- **Antigravity plugin** (the server and the skill): `agy plugin install https://github.com/waynehamadi/infracircle-mcp`
-- **Kiro power** (the server and the skill): Powers > Add Custom Power > Import power from GitHub, `https://github.com/waynehamadi/infracircle-mcp`
+- **Gemini CLI extension** (the server and the skill): `gemini extensions install https://github.com/Infracircle/infracircle-mcp`
+- **Codex plugin** (the server and the skill): `codex plugin marketplace add Infracircle/infracircle-mcp`, then `codex plugin add infracircle@infracircle`
+- **Antigravity plugin** (the server and the skill): `agy plugin install https://github.com/Infracircle/infracircle-mcp`
+- **Kiro power** (the server and the skill): Powers > Add Custom Power > Import power from GitHub, `https://github.com/Infracircle/infracircle-mcp`
 - **Claude.ai and Claude Desktop:** Settings > Connectors > Add custom connector, URL `https://infracircle.dev/mcp`
 - **Cursor** (`~/.cursor/mcp.json`): `{"mcpServers": {"infracircle": {"url": "https://infracircle.dev/mcp"}}}`
 - **VS Code** (`.vscode/mcp.json`): `{"servers": {"infracircle": {"type": "http", "url": "https://infracircle.dev/mcp"}}}`

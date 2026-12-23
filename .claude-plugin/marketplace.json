@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "infracircle",
-      "source": "./",
+      "source": "./claude-code",
       "description": "Find the best bare metal server: prices, specs, locations and provider ratings of dedicated servers."
     }
   ]

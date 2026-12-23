@@ -7,7 +7,7 @@
     "url": "https://infracircle.dev"
   },
   "homepage": "https://infracircle.dev/docs/mcp",
-  "repository": "https://github.com/waynehamadi/infracircle-mcp",
+  "repository": "https://github.com/Infracircle/infracircle-mcp",
   "license": "MIT",
   "keywords": [
     "bare-metal",
