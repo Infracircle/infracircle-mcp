@@ -1,0 +1,771 @@
+{
+  "tools": [
+    {
+      "name": "find_servers",
+      "title": "Find bare metal servers",
+      "description": "Find the best bare metal servers for a need, among the dedicated servers of thousands of providers. Give what the user needs: cores, RAM, storage, a budget a month, countries or regions, disk types. Every argument is optional. Under a budget (max_price_usd) the biggest size comes first, the best value within it, so the first three are the most server the budget buys: recommend those three, in that order, and name a setup fee rather than skip a server for it; else the best value first (Value: what servers with the same CPU power, RAM and storage usually cost, divided by this one's price. Above 1: cheaper than usual. Below 1: costs more than usual.); the cheapest with sort price. recommended (on unless set false) keeps what infracircle.dev shows by default, the same provider rule as its Recommended providers: providers with 50 reviews or more, rated 3.75 stars or more, 11 or more employees, ECC memory, NVMe disks only, transfer unlimited or 10 TB a month or more, transfer speed 1 Gbps or more, 960 GB of storage or more (each server's own size's minimums, by its CPU cores: 2xlarge 960 GB and 10 TB, 4xlarge to 12xlarge 960 GB and 20 TB, 16xlarge and 24xlarge 1,920 GB and 30 TB, 32xlarge and 48xlarge+ 3,840 GB and 50 TB), and a website in English; and servers with a CPU of generation 5 or newer and of family Compute optimized, General purpose or Memory optimized. An argument you give for one of these replaces that part: min_rating, min_company_size, disk_types, ecc, min_reviews, min_transfer_tb, unlimited_transfer, min_port_gbps, min_storage_gb, english_website, min_generation, family. Each provider shows once, its best server, unless one_per_provider is false. Each server gives its price a month in US dollars and in its own currency, its specs, its provider's rating and reliability, and its order page. held_back says which of recommended's server defaults keeps the most servers out (ECC memory leaves out most Ryzen and Core CPUs, the fastest per core): give that argument rather than recommended false, to keep recommended's providers. by_size counts what matched in each size, AWS's by CPU cores. If nothing matches, total is 0: loosen a filter, or set recommended false. Free, read-only, no key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "min_cores": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Fewest physical CPU cores. 1 core is 2 vCPUs most of the time."
+          },
+          "max_cores": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Most physical CPU cores."
+          },
+          "min_ram_gb": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Least RAM, in GB."
+          },
+          "min_storage_gb": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Least storage, all disks added up, in GB. 960 when left out and recommended is on."
+          },
+          "max_price_usd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Highest price a month, in US dollars."
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Countries the server may be in, by name or ISO code (\"DE\", \"Germany\"). Any when left out."
+          },
+          "regions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Europe",
+                "North America",
+                "Latin America",
+                "Asia",
+                "Middle East",
+                "Oceania",
+                "Africa"
+              ]
+            },
+            "description": "Regions the server may be in. Any when left out."
+          },
+          "disk_types": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "NVMe only",
+                "NVMe + other disks",
+                "SSD",
+                "SSD + HDD",
+                "HDD",
+                "Chosen at order",
+                "Not stated"
+              ]
+            },
+            "description": "Disk types to keep. NVMe only when left out and recommended is on; any when recommended is false."
+          },
+          "ecc": {
+            "type": "boolean",
+            "description": "true: ECC memory only. false: any memory. Left out: ECC only when recommended is on."
+          },
+          "sizes": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "48xlarge",
+                "32xlarge",
+                "24xlarge",
+                "16xlarge",
+                "12xlarge",
+                "8xlarge",
+                "4xlarge",
+                "2xlarge"
+              ]
+            },
+            "description": "Sizes to keep, AWS's by CPU cores, a core 2 vCPUs: 48xlarge 96 cores and up, 32xlarge 64 to 95, 24xlarge 48 to 63, 16xlarge 32 to 47, 12xlarge 24 to 31, 8xlarge 16 to 23, 4xlarge 8 to 15, 2xlarge 4 to 7. Any when left out."
+          },
+          "arch": {
+            "type": "string",
+            "enum": [
+              "x86-64",
+              "Arm64"
+            ],
+            "description": "CPU architecture. Any when left out."
+          },
+          "cpu": {
+            "type": "string",
+            "description": "Words that must all appear in the CPU's name, as \"EPYC\" or \"Xeon Gold\"."
+          },
+          "family": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Compute optimized",
+                "General purpose",
+                "Memory optimized",
+                "Low memory",
+                "Not stated"
+              ]
+            },
+            "description": "Families to keep, AWS's by RAM per vCPU (a CPU core 2 vCPUs): Compute optimized 2 to under 4 GB, General purpose 4 to under 8 GB, Memory optimized 8 GB or more, Low memory under 2 GB, Not stated without cores or RAM. The first three when left out and recommended is on; any when recommended is false."
+          },
+          "min_generation": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8,
+            "description": "Oldest CPU generation, AWS's number for that chip (8: an EPYC 9355, as AWS's m8a); a CPU of no stated generation is left out. 5 when left out and recommended is on."
+          },
+          "min_value": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Least value, rounded to 2 decimals (1.01: cheaper than usual). Value: what servers with the same CPU power, RAM and storage usually cost, divided by this one's price. Above 1: cheaper than usual. Below 1: costs more than usual. Any when left out, a server of no value too."
+          },
+          "min_port_gbps": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Least network speed, in Gbps."
+          },
+          "min_transfer_tb": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Least transfer a month, in TB; a server of unlimited transfer meets any. 10 when left out and recommended is on; 0 for any stated transfer."
+          },
+          "unlimited_transfer": {
+            "type": "boolean",
+            "description": "true: no monthly transfer limit only."
+          },
+          "reputation": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "Well-established",
+                "Established",
+                "Newer",
+                "Unknown"
+              ]
+            },
+            "description": "Provider reputations to keep. Any when left out: recommended keeps providers by size, reviews and rating instead. The provider's track record, from the year it was founded, its size and its reviews: Well-established (founded 10 or more years ago and large: servers in 3 or more countries, 1,000 or more reviews, or a public company or a big group's), Established (founded 5 or more years ago, with 10 or more reviews), Newer (founded under 5 years ago, or too few reviews for a track record), Unknown (a provider whose reputation we couldn't confirm)."
+          },
+          "min_rating": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5,
+            "description": "Least rating of the provider, out of 5 stars. 0 keeps providers we have no rating of too."
+          },
+          "min_company_size": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Fewest employees the provider's LinkedIn size band starts at (11: 11-50 and up). 11 when left out and recommended is on; a provider of unknown size is left out; 0 for any."
+          },
+          "min_reviews": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Fewest reviews the provider's rating stands on."
+          },
+          "english_website": {
+            "type": "boolean",
+            "description": "true: providers whose website is in English only."
+          },
+          "new_only": {
+            "type": "boolean",
+            "description": "true: no refurbished servers (as a server auction sells them)."
+          },
+          "in_stock": {
+            "type": "boolean",
+            "description": "true, the default: servers out of stock left out, as a server is asked for to be ordered. false: sold-out servers too, after every one in stock, each saying in_stock false."
+          },
+          "providers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Providers to keep, by name, ignoring case. Any when left out."
+          },
+          "recommended": {
+            "type": "boolean",
+            "description": "recommended (on unless set false) keeps what infracircle.dev shows by default, the same provider rule as its Recommended providers: providers with 50 reviews or more, rated 3.75 stars or more, 11 or more employees, ECC memory, NVMe disks only, transfer unlimited or 10 TB a month or more, transfer speed 1 Gbps or more, 960 GB of storage or more (each server's own size's minimums, by its CPU cores: 2xlarge 960 GB and 10 TB, 4xlarge to 12xlarge 960 GB and 20 TB, 16xlarge and 24xlarge 1,920 GB and 30 TB, 32xlarge and 48xlarge+ 3,840 GB and 50 TB), and a website in English; and servers with a CPU of generation 5 or newer and of family Compute optimized, General purpose or Memory optimized. An argument you give for one of these replaces that part: min_rating, min_company_size, disk_types, ecc, min_reviews, min_transfer_tb, unlimited_transfer, min_port_gbps, min_storage_gb, english_website, min_generation, family."
+          },
+          "one_per_provider": {
+            "type": "boolean",
+            "description": "true, the default: each provider's one best server only, so a provider listing the same server in many places shows once."
+          },
+          "sort": {
+            "type": "string",
+            "enum": [
+              "value",
+              "price",
+              "size"
+            ],
+            "description": "size, the default with max_price_usd: the biggest size first (the most server the budget buys), the best value within a size. value, the default without: the best value first. price: the cheapest first."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "How many servers to give, 1 to 50. 10 when left out."
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many found servers to skip first, for the next page."
+          }
+        },
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "description": "How many servers match, on every page of them."
+          },
+          "offset": {
+            "type": "integer"
+          },
+          "filters": {
+            "type": "object",
+            "description": "Every filter that applied, recommended's included."
+          },
+          "held_back": {
+            "type": "object",
+            "description": "Each argument whose recommended default alone keeps servers out, with how many servers and providers giving it would add (ecc: {servers: 120, providers: 31}): give that one argument (ecc false) to add them, recommended's provider rule staying."
+          },
+          "by_size": {
+            "type": "object",
+            "description": "Every server matching, each provider's every one, counted by size, the biggest first ({\"12xlarge\": {servers: 14, providers: 6, cheapest_usd_month: 161, best_value: 1.4}}): the biggest size here is the most server the filters (a budget) buy; call again with sizes set to it for its servers."
+          },
+          "servers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "cpu": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "cpu_generation": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "AWS's generation number for its CPU (8: an EPYC 9355, as AWS's m8a; 5: a 2019 Xeon Silver 4214): the newer, the faster each core."
+                },
+                "size": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "AWS's size for its CPU cores (48xlarge 96 cores and up, 32xlarge 64 to 95, 24xlarge 48 to 63, 16xlarge 32 to 47, 12xlarge 24 to 31, 8xlarge 16 to 23, 4xlarge 8 to 15, 2xlarge 4 to 7); null under 4 cores."
+                },
+                "cores": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "vcpus": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "ram_gb": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "cpu_score": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "PassMark's CPU Mark of its CPU model, times its CPUs. null: PassMark doesn't list its CPU."
+                },
+                "single_thread_score": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "PassMark's single-thread score of its CPU model: one core's speed, which Value counts each core by. null: PassMark doesn't list its CPU or gives it no single-thread score, and Value counts its cores as they are."
+                },
+                "cpu_year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "The year PassMark first benchmarked its CPU model, most often the year it came out."
+                },
+                "ram_type": {
+                  "type": "string"
+                },
+                "storage": {
+                  "type": "string"
+                },
+                "storage_gb": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "disk_type": {
+                  "type": "string"
+                },
+                "transfer": {
+                  "type": "string"
+                },
+                "transfer_tb": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "port_gbps": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "location": {
+                  "type": "string"
+                },
+                "countries": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "price_usd_month": {
+                  "type": "number"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "currency": {
+                  "type": "string"
+                },
+                "setup_fee_usd": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "stock": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "in_stock": {
+                  "type": "boolean",
+                  "description": "false: its stock says out of stock or sold out."
+                },
+                "refurbished": {
+                  "type": "boolean"
+                },
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Value: what servers with the same CPU power, RAM and storage usually cost, divided by this one's price. Above 1: cheaper than usual. Below 1: costs more than usual."
+                },
+                "usual_price_usd": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "What servers with the same CPU power, RAM and storage usually cost a month."
+                },
+                "provider_rating": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Out of 5 stars, averaged over review sites. null: no reviews, or a provider we couldn't confirm."
+                },
+                "provider_reviews": {
+                  "type": "integer"
+                },
+                "provider_reputation": {
+                  "type": "string",
+                  "enum": [
+                    "Well-established",
+                    "Established",
+                    "Newer",
+                    "Unknown"
+                  ],
+                  "description": "The provider's track record, from the year it was founded, its size and its reviews: Well-established (founded 10 or more years ago and large: servers in 3 or more countries, 1,000 or more reviews, or a public company or a big group's), Established (founded 5 or more years ago, with 10 or more reviews), Newer (founded under 5 years ago, or too few reviews for a track record), Unknown (a provider whose reputation we couldn't confirm)."
+                },
+                "uptime_promised_pct": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "outages_90_days": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "order_page": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The server's page at its provider."
+                },
+                "price_read_on": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          },
+          "sheet": {
+            "type": "string",
+            "description": "infracircle.dev, where every server is listed."
+          },
+          "read_at": {
+            "type": "string",
+            "description": "When the prices were last read into infracircle.dev (UTC)."
+          }
+        },
+        "required": [
+          "total",
+          "offset",
+          "servers"
+        ]
+      },
+      "annotations": {
+        "title": "Find bare metal servers",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_provider",
+      "title": "Get a server provider",
+      "description": "One bare metal server provider: its rating out of 5 stars and how many reviews it stands on, the uptime its SLA promises, its outages in the last 90 days, whether its website is in English, where its servers are, and its servers in stock, the best value first. Free, read-only, no key.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The provider's name, as find_servers gives it, ignoring case."
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "description": "How many of its servers to give, the best value first. 10 when left out."
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": {
+            "type": "string"
+          },
+          "rating": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "reviews": {
+            "type": "integer"
+          },
+          "rating_unknown": {
+            "type": "boolean",
+            "description": "true: a provider whose reputation we couldn't confirm, whatever its stars."
+          },
+          "reputation": {
+            "type": "string",
+            "enum": [
+              "Well-established",
+              "Established",
+              "Newer",
+              "Unknown"
+            ],
+            "description": "The provider's track record, from the year it was founded, its size and its reviews: Well-established (founded 10 or more years ago and large: servers in 3 or more countries, 1,000 or more reviews, or a public company or a big group's), Established (founded 5 or more years ago, with 10 or more reviews), Newer (founded under 5 years ago, or too few reviews for a track record), Unknown (a provider whose reputation we couldn't confirm)."
+          },
+          "website_in_english": {
+            "type": "string"
+          },
+          "uptime_promised_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "outages_90_days": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "outage_minutes_90_days": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "servers_listed": {
+            "type": "integer"
+          },
+          "servers_in_stock": {
+            "type": "integer"
+          },
+          "countries": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "cheapest_usd_month": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "servers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string"
+                },
+                "plan": {
+                  "type": "string"
+                },
+                "cpu": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "cpu_generation": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "AWS's generation number for its CPU (8: an EPYC 9355, as AWS's m8a; 5: a 2019 Xeon Silver 4214): the newer, the faster each core."
+                },
+                "size": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "AWS's size for its CPU cores (48xlarge 96 cores and up, 32xlarge 64 to 95, 24xlarge 48 to 63, 16xlarge 32 to 47, 12xlarge 24 to 31, 8xlarge 16 to 23, 4xlarge 8 to 15, 2xlarge 4 to 7); null under 4 cores."
+                },
+                "cores": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "vcpus": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "ram_gb": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "cpu_score": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "PassMark's CPU Mark of its CPU model, times its CPUs. null: PassMark doesn't list its CPU."
+                },
+                "single_thread_score": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "PassMark's single-thread score of its CPU model: one core's speed, which Value counts each core by. null: PassMark doesn't list its CPU or gives it no single-thread score, and Value counts its cores as they are."
+                },
+                "cpu_year": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "description": "The year PassMark first benchmarked its CPU model, most often the year it came out."
+                },
+                "ram_type": {
+                  "type": "string"
+                },
+                "storage": {
+                  "type": "string"
+                },
+                "storage_gb": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "disk_type": {
+                  "type": "string"
+                },
+                "transfer": {
+                  "type": "string"
+                },
+                "transfer_tb": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "port_gbps": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "location": {
+                  "type": "string"
+                },
+                "countries": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "price_usd_month": {
+                  "type": "number"
+                },
+                "price": {
+                  "type": "number"
+                },
+                "currency": {
+                  "type": "string"
+                },
+                "setup_fee_usd": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "stock": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "in_stock": {
+                  "type": "boolean",
+                  "description": "false: its stock says out of stock or sold out."
+                },
+                "refurbished": {
+                  "type": "boolean"
+                },
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Value: what servers with the same CPU power, RAM and storage usually cost, divided by this one's price. Above 1: cheaper than usual. Below 1: costs more than usual."
+                },
+                "usual_price_usd": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "What servers with the same CPU power, RAM and storage usually cost a month."
+                },
+                "provider_rating": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "Out of 5 stars, averaged over review sites. null: no reviews, or a provider we couldn't confirm."
+                },
+                "provider_reviews": {
+                  "type": "integer"
+                },
+                "provider_reputation": {
+                  "type": "string",
+                  "enum": [
+                    "Well-established",
+                    "Established",
+                    "Newer",
+                    "Unknown"
+                  ],
+                  "description": "The provider's track record, from the year it was founded, its size and its reviews: Well-established (founded 10 or more years ago and large: servers in 3 or more countries, 1,000 or more reviews, or a public company or a big group's), Established (founded 5 or more years ago, with 10 or more reviews), Newer (founded under 5 years ago, or too few reviews for a track record), Unknown (a provider whose reputation we couldn't confirm)."
+                },
+                "uptime_promised_pct": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "outages_90_days": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "order_page": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The server's page at its provider."
+                },
+                "price_read_on": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "description": "Its servers in stock, the best value first."
+          }
+        }
+      },
+      "annotations": {
+        "title": "Get a server provider",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}

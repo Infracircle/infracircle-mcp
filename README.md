@@ -20,6 +20,7 @@ server lets Claude, Gemini, Cursor, VS Code or any MCP client search them.
 - **Claude.ai and Claude Desktop:** Settings > Connectors > Add custom connector, URL `https://infracircle.dev/mcp`
 - **Cursor** (`~/.cursor/mcp.json`): `{"mcpServers": {"infracircle": {"url": "https://infracircle.dev/mcp"}}}`
 - **VS Code** (`.vscode/mcp.json`): `{"servers": {"infracircle": {"type": "http", "url": "https://infracircle.dev/mcp"}}}`
+- **Microsoft 365 Copilot, Copilot Studio and Foundry:** the app package in [`microsoft/`](microsoft) (`infracircle-microsoft365.zip`: its manifest, tools and icons), no authentication
 
 Privacy policy: https://infracircle.dev/docs/privacy. Terms: https://infracircle.dev/docs/terms. Support: https://infracircle.dev/docs#talk-to-us
 
