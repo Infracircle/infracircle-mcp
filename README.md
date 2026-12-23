@@ -14,6 +14,7 @@ server lets Claude, Gemini, Cursor, VS Code or any MCP client search them.
 - **Codex plugin** (the server and the skill): `codex plugin marketplace add Infracircle/infracircle-mcp`, then `codex plugin add infracircle@infracircle`
 - **Antigravity plugin** (the server and the skill): `agy plugin install https://github.com/Infracircle/infracircle-mcp`
 - **Kiro power** (the server and the skill): Powers > Add Custom Power > Import power from GitHub, `https://github.com/Infracircle/infracircle-mcp`
+- **Replit Agent:** [Add to Replit](https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6ImluZnJhY2lyY2xlIiwiYmFzZVVybCI6Imh0dHBzOi8vaW5mcmFjaXJjbGUuZGV2L21jcCJ9), or Integrations > Add custom > Add personal MCP server, URL `https://infracircle.dev/mcp`; the skill: `npx skills add Infracircle/infracircle-mcp -a replit`
 - **Claude.ai and Claude Desktop:** Settings > Connectors > Add custom connector, URL `https://infracircle.dev/mcp`
 - **Cursor** (`~/.cursor/mcp.json`): `{"mcpServers": {"infracircle": {"url": "https://infracircle.dev/mcp"}}}`
 - **VS Code** (`.vscode/mcp.json`): `{"servers": {"infracircle": {"type": "http", "url": "https://infracircle.dev/mcp"}}}`
