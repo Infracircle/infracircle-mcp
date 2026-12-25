@@ -1,6 +1,6 @@
 # infracircle
 
-Find the best bare metal server for what you need and for your money. [infracircle](https://infracircle.dev) lists the dedicated
+Find bare metal servers for what you need and for your money. [infracircle](https://infracircle.dev) lists the dedicated
 servers that hosting providers sell, one row each, and this connector lets Microsoft 365 Copilot, Copilot Studio and Foundry agents
 search them.
 
@@ -11,8 +11,8 @@ search them.
 Both tools only read infracircle's own list of servers. Neither writes anything.
 
 - **find_servers**: servers for a need, by cores, RAM, storage, a budget a month, country or region, disk type and CPU. Each comes
-  with its price a month in US dollars, its specs, where it is and its order page at its provider. Under a budget, the most server
-  that budget buys comes first.
+  with its price a month in US dollars, its specs, where it is and its order page at its provider. The most CPU comes first; under a
+  budget, the most CPU that budget buys.
 - **get_provider**: one hosting provider's rating out of 5 stars, its reviews, the uptime its SLA promises, its outages in the last
   90 days, its countries and its servers in stock.
 

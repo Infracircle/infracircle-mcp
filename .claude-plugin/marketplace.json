@@ -1,6 +1,6 @@
 {
   "name": "infracircle",
-  "description": "infracircle's plugin: find the best bare metal server from Claude Code.",
+  "description": "infracircle's plugin: find bare metal servers from Claude Code.",
   "owner": {
     "name": "infracircle",
     "url": "https://infracircle.dev"
@@ -9,7 +9,7 @@
     {
       "name": "infracircle",
       "source": "./claude-code",
-      "description": "Find the best bare metal server: prices, specs, locations and provider ratings of dedicated servers."
+      "description": "Find bare metal servers: prices, specs, locations and provider ratings of dedicated servers."
     }
   ]
 }

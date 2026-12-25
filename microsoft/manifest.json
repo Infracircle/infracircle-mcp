@@ -1,7 +1,7 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
   "manifestVersion": "1.30",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "id": "5e0f5d50-33eb-5f7a-8cb6-0fd3d113dc4c",
   "developer": {
     "name": "infracircle",
@@ -14,8 +14,8 @@
     "full": "infracircle: compare bare metal servers"
   },
   "description": {
-    "short": "Find the best bare metal server for your needs and budget",
-    "full": "Find the best bare metal server for what you need and for your money. infracircle lists the dedicated servers that hosting providers sell, one row each, on infracircle.dev.\n\nEach server gives its price a month in US dollars, its CPU, RAM, storage, network and where it is. It also gives its order page and its Value: what servers with the same CPU power, RAM and storage usually cost, divided by this one's price. Above 1 means cheaper than usual.\n\nEach provider gives its rating out of 5 stars, how many reviews that stands on, the uptime its SLA promises and its outages in the last 90 days.\n\ninfracircle has two tools:\n- find_servers finds servers by cores, RAM, storage, budget, country or region, disk type and CPU. Under a budget, it gives the most server that budget buys first.\n- get_provider gives one provider's rating, reliability, countries and its servers in stock.\n\nAsk \"Find a dedicated server in Europe with 16 cores for under $200 a month.\" Ask \"What's the cheapest bare metal server with 128 GB of RAM?\" Ask \"Is Hetzner a reliable provider?\"\n\ninfracircle only reads its own list of servers. It needs no account and no key. It sells no servers: you order each one on its provider's own site."
+    "short": "Find bare metal servers for your needs and budget",
+    "full": "Find bare metal servers for what you need and for your money. infracircle lists the dedicated servers that hosting providers sell, one row each, on infracircle.dev.\n\nEach server gives its price a month in US dollars, its CPU, RAM, storage, network and where it is. It also gives its order page.\n\nEach provider gives its rating out of 5 stars, how many reviews that stands on, the uptime its SLA promises and its outages in the last 90 days.\n\ninfracircle has two tools:\n- find_servers finds servers by cores, RAM, storage, budget, country or region, disk type and CPU. The most CPU comes first; under a budget, the most CPU that budget buys.\n- get_provider gives one provider's rating, reliability, countries and its servers in stock.\n\nAsk \"Find a dedicated server in Europe with 16 cores for under $200 a month.\" Ask \"What's the cheapest bare metal server with 128 GB of RAM?\" Ask \"Is Hetzner a reliable provider?\"\n\ninfracircle only reads its own list of servers. It needs no account and no key. It sells no servers: you order each one on its provider's own site."
   },
   "icons": {
     "outline": "outline.png",

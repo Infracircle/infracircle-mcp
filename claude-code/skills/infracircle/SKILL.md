@@ -1,6 +1,6 @@
 ---
 name: infracircle
-description: "Find the best bare metal server for a need: dedicated servers of thousands of providers, with price, specs, location and provider rating, from infracircle's open API or MCP server."
+description: "Find bare metal servers for a need: dedicated servers of thousands of providers, with price, specs, location and provider rating, from infracircle's open API or MCP server."
 ---
 
 # infracircle
@@ -41,9 +41,10 @@ curl --fail --silent "https://infracircle.dev/api/v1/servers?min_cores=16&min_ra
 
 ## 3. Read the answer
 
-- The best value comes first. Value is what servers with the same CPU cores, RAM and storage usually cost, divided by this one's price. Above 1: cheaper than usual.
+- The most CPU comes first: `cpu_score` is PassMark's CPU Mark of its CPU, times its CPUs. A server PassMark doesn't list comes after every one it does.
+- Under a budget (`max_price_usd`), the first three are the most CPU the budget buys.
 - `sort=price` gives the cheapest first.
-- By default it keeps established providers with good ratings, ECC memory and NVMe disks, and each provider's best server once. `recommended=false` and `one_per_provider=false` turn those off.
+- With no filters it gives every server in stock. Nothing else is filtered unless you ask: `min_rating`, `min_reviews`, `min_company_size`, `ecc`, `disk_types` and the rest. `in_stock=false` adds sold-out servers after the rest.
 - `GET https://infracircle.dev/api/v1/providers/<name>` gives one provider's rating, reviews, promised uptime, outages in the last 90 days and its servers.
 
 Give your user each server's `order_page` and its price, with the date in `price_read_on`.
