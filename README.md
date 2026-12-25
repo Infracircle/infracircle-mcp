@@ -1,6 +1,6 @@
 # infracircle MCP server
 
-Find the best bare metal server from your AI assistant. [infracircle](https://infracircle.dev) lists the dedicated servers of thousands
+Find bare metal servers from your AI assistant. [infracircle](https://infracircle.dev) lists the dedicated servers of thousands
 of providers with their monthly price, CPU, cores, RAM, storage, transfer, location, and each provider's rating and reliability. This
 server lets Claude, Gemini, Cursor, VS Code or any MCP client search them.
 
@@ -24,15 +24,13 @@ server lets Claude, Gemini, Cursor, VS Code or any MCP client search them.
 
 Privacy policy: https://infracircle.dev/docs/privacy. Terms: https://infracircle.dev/docs/terms. Support: https://infracircle.dev/docs#talk-to-us
 
-Then ask: *"I need a bare metal server in Europe with 16 cores and 128 GB of RAM under $200 a month. Which is the best?"*
+Then ask: *"I need a bare metal server in Europe with 16 cores and 128 GB of RAM under $200 a month. Which ones fit?"*
 
 ## Tools
 
 - **`find_servers`**: servers for a need: `min_cores`, `min_ram_gb`, `min_storage_gb`, `max_price_usd` (a month), `countries`,
-  `regions`, `disk_types`, `ecc`, `arch`, `cpu`, and more. The best value comes first: what servers with the same CPU cores, RAM and
-  storage usually cost, divided by this one's price. By default it keeps what infracircle.dev shows by default (providers rated 4 stars
-  or more on 50 reviews or more, ECC memory, NVMe disks, stated transfer, a website in English) and each provider's best server once;
-  `recommended: false` and `one_per_provider: false` turn those off. `sort: "price"` gives the cheapest first.
+  `regions`, `disk_types`, `ecc`, `arch`, `cpu`, and more. Every argument is optional, and it adds no filter of its own beyond servers
+  in stock. The most CPU comes first (PassMark's CPU Mark); `sort: "price"` gives the cheapest first.
 - **`get_provider`**: one provider's rating, reviews, the uptime its SLA promises, its outages in the last 90 days and its servers.
 
 Each server comes with its price a month in US dollars and in its own currency, its specs and its order page at its provider.
@@ -45,10 +43,3 @@ and `GET https://infracircle.dev/api/v1/providers/<name>`. OpenAPI spec: https:/
 ## The skill
 
 `skills/infracircle/SKILL.md` lets Claude or any agent that reads skills search the same servers through the API or the MCP server.
-
-## The code
-
-`server.py` is the server that answers at that URL: Python's standard library only. To run your own on a copy of the data:
-
-    curl -o servers.json https://infracircle.dev/servers.json
-    python3 server.py --rows servers.json --port 9393
