@@ -1,0 +1,37 @@
+version: 0.0.1
+type: plugin
+author: infracircle
+name: infracircle
+label:
+  en_US: infracircle
+description:
+  en_US: "Find bare metal servers: prices, specs, locations and provider ratings of dedicated servers."
+icon: icon.png
+tags:
+  - search
+  - business
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+    - provider/infracircle.yaml
+meta:
+  version: 0.0.1
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+created_at: 2026-12-26T00:00:00Z
+privacy: PRIVACY.md
+repo: https://github.com/Infracircle/infracircle-mcp
+contact: wayne@infracircle.dev
+verified: false
+network:
+  domains:
+    # The only host the plugin sends requests to.
+    - infracircle.dev

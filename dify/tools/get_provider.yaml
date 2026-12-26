@@ -1,0 +1,31 @@
+identity:
+  name: get_provider
+  author: infracircle
+  label:
+    en_US: "Get a server provider"
+description:
+  human:
+    en_US: "One bare metal server provider: its rating out of 5 stars and how many reviews it stands on, the uptime its SLA promises, its outages in the last 90 days, whether its website is in English, where its servers are, and its servers in stock, the most CPU first."
+  llm: "One bare metal server provider: its rating out of 5 stars and how many reviews it stands on, the uptime its SLA promises, its outages in the last 90 days, whether its website is in English, where its servers are, and its servers in stock, the most CPU first. Free, read-only, no key."
+parameters:
+  - name: name
+    type: string
+    required: true
+    label:
+      en_US: "Provider name"
+    human_description:
+      en_US: "The provider's name, as find_servers gives it, ignoring case; a name cut short or written long finds it when only one provider fits."
+    llm_description: "The provider's name, as find_servers gives it, ignoring case; a name cut short or written long finds it when only one provider fits."
+    form: llm
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "How many"
+    human_description:
+      en_US: "How many of its servers to give, the most CPU first. 10 when left out."
+    llm_description: "How many of its servers to give, the most CPU first. 10 when left out."
+    form: llm
+extra:
+  python:
+    source: tools/get_provider.py

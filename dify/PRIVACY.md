@@ -1,0 +1,29 @@
+# Privacy policy
+
+This plugin connects Dify to [infracircle](https://infracircle.dev), a search of bare metal servers. It is maintained by infracircle.
+
+## What the plugin sends, and where
+
+The plugin contacts one host, `https://infracircle.dev`, over HTTPS. Each tool run sends the tool's filters (such as cores, RAM, a budget, countries or a provider's name) and nothing else.
+
+It sends no key, no account, no conversation, no prompt, no file and nothing about the people using your Dify app. If your workflow or agent puts a user's own words into a filter, those words are sent as that filter.
+
+No data goes to any third party. The plugin has no analytics, telemetry or tracking.
+
+## What the plugin stores
+
+Nothing. It writes no files, keeps no cache and keeps no log.
+
+## What infracircle does with the requests
+
+infracircle handles the requests under its own [privacy policy](https://infracircle.dev/docs/privacy). As it says there, its server logs each request (its time, address, IP address, app name, status and size) and keeps that log 7 days. It logs what each API call searched for, to see which searches work.
+
+The requests come from your Dify server (or Dify Cloud), so the IP address infracircle sees is that server's, not your users'.
+
+## The data returned
+
+Results are servers that providers publish on their own sites: prices, specs, locations and order links. They are not personal data about your users.
+
+## Contact
+
+wayne@infracircle.dev

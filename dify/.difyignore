@@ -1,0 +1,22 @@
+# Development files that must not go into the .difypkg.
+.git/
+.github/
+.gitignore
+.venv/
+.env
+.env.*
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.idea/
+.vscode/
+.DS_Store
+tests/
+scripts/
+dist/
+pyproject.toml
+uv.lock
+CHANGELOG.md
+*.difypkg
+*.log

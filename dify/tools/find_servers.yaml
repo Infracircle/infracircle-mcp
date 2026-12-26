@@ -1,0 +1,243 @@
+identity:
+  name: find_servers
+  author: infracircle
+  label:
+    en_US: "Find bare metal servers"
+description:
+  human:
+    en_US: "Find bare metal servers for a need, among the dedicated servers of thousands of providers."
+  llm: "Find bare metal servers for a need, among the dedicated servers of thousands of providers. Give what the user needs: cores, RAM, storage, a budget a month, countries or regions, disk types. Every argument is optional. The most CPU comes first (cpu_score: PassMark's CPU Mark of its CPU, times its CPUs: the higher, the faster the server; a server PassMark doesn't list comes after every one it does.); the cheapest with sort price. Under a budget (max_price_usd) the first three are the most CPU the budget buys: give those three, in that order, and name a setup fee rather than skip a server for it. With no arguments, every server in stock is found: no other filter applies unless given (min_rating, min_reviews, min_company_size, english_website, ecc, disk_types, min_storage_gb, min_transfer_tb, unlimited_transfer, min_port_gbps and the rest). Each server gives its price a month in US dollars and in its own currency, its specs, its provider's rating, uptime promised and outages, and its order page. If nothing matches, total is 0: loosen a filter. Free, read-only, no key."
+parameters:
+  - name: min_cores
+    type: number
+    required: false
+    label:
+      en_US: "Fewest cores"
+    human_description:
+      en_US: "Fewest physical CPU cores. 1 core is 2 vCPUs most of the time."
+    llm_description: "Fewest physical CPU cores. 1 core is 2 vCPUs most of the time."
+    form: llm
+  - name: max_cores
+    type: number
+    required: false
+    label:
+      en_US: "Most cores"
+    human_description:
+      en_US: "Most physical CPU cores."
+    llm_description: "Most physical CPU cores."
+    form: llm
+  - name: min_ram_gb
+    type: number
+    required: false
+    label:
+      en_US: "Least RAM (GB)"
+    human_description:
+      en_US: "Least RAM, in GB."
+    llm_description: "Least RAM, in GB."
+    form: llm
+  - name: min_storage_gb
+    type: number
+    required: false
+    label:
+      en_US: "Least storage (GB)"
+    human_description:
+      en_US: "Least storage, all disks added up, in GB."
+    llm_description: "Least storage, all disks added up, in GB."
+    form: llm
+  - name: max_price_usd
+    type: number
+    required: false
+    label:
+      en_US: "Budget a month (USD)"
+    human_description:
+      en_US: "Highest price a month, in US dollars."
+    llm_description: "Highest price a month, in US dollars."
+    form: llm
+  - name: countries
+    type: string
+    required: false
+    label:
+      en_US: "Countries"
+    human_description:
+      en_US: "Countries the server may be in, by name or ISO code (\"DE\", \"Germany\"). Any when left out. Several are written comma-separated."
+    llm_description: "Countries the server may be in, by name or ISO code (\"DE\", \"Germany\"). Any when left out. Several are written comma-separated."
+    form: llm
+  - name: regions
+    type: string
+    required: false
+    label:
+      en_US: "Regions"
+    human_description:
+      en_US: "Regions the server may be in. Any when left out. Several are written comma-separated: Europe, North America, Latin America, Asia, Middle East, Oceania, Africa."
+    llm_description: "Regions the server may be in. Any when left out. Several are written comma-separated: Europe, North America, Latin America, Asia, Middle East, Oceania, Africa."
+    form: llm
+  - name: disk_types
+    type: string
+    required: false
+    label:
+      en_US: "Disk types"
+    human_description:
+      en_US: "Disk types to keep. Any when left out. Several are written comma-separated: NVMe only, NVMe + other disks, SSD, SSD + HDD, HDD, Chosen at order, Not stated."
+    llm_description: "Disk types to keep. Any when left out. Several are written comma-separated: NVMe only, NVMe + other disks, SSD, SSD + HDD, HDD, Chosen at order, Not stated."
+    form: llm
+  - name: ecc
+    type: boolean
+    required: false
+    label:
+      en_US: "ECC memory only"
+    human_description:
+      en_US: "true: ECC memory only. false or left out: any memory."
+    llm_description: "true: ECC memory only. false or left out: any memory."
+    form: llm
+  - name: arch
+    type: select
+    required: false
+    label:
+      en_US: "CPU architecture"
+    human_description:
+      en_US: "CPU architecture. Any when left out."
+    llm_description: "CPU architecture. Any when left out."
+    form: llm
+    options:
+      - value: "x86-64"
+        label:
+          en_US: "x86-64"
+      - value: "Arm64"
+        label:
+          en_US: "Arm64"
+  - name: cpu
+    type: string
+    required: false
+    label:
+      en_US: "CPU name"
+    human_description:
+      en_US: "Words that must all appear in the CPU's name, as \"EPYC\" or \"Xeon Gold\"."
+    llm_description: "Words that must all appear in the CPU's name, as \"EPYC\" or \"Xeon Gold\"."
+    form: llm
+  - name: min_port_gbps
+    type: number
+    required: false
+    label:
+      en_US: "Least port speed (Gbps)"
+    human_description:
+      en_US: "Least network speed, in Gbps."
+    llm_description: "Least network speed, in Gbps."
+    form: llm
+  - name: min_transfer_tb
+    type: number
+    required: false
+    label:
+      en_US: "Least transfer (TB a month)"
+    human_description:
+      en_US: "Least transfer a month, in TB; a server of unlimited transfer meets any. Any when left out."
+    llm_description: "Least transfer a month, in TB; a server of unlimited transfer meets any. Any when left out."
+    form: llm
+  - name: unlimited_transfer
+    type: boolean
+    required: false
+    label:
+      en_US: "Unlimited transfer only"
+    human_description:
+      en_US: "true: no monthly transfer limit only."
+    llm_description: "true: no monthly transfer limit only."
+    form: llm
+  - name: min_rating
+    type: number
+    required: false
+    label:
+      en_US: "Least provider rating"
+    human_description:
+      en_US: "Least rating of the provider, out of 5 stars. 0 keeps providers we have no rating of too."
+    llm_description: "Least rating of the provider, out of 5 stars. 0 keeps providers we have no rating of too."
+    form: llm
+  - name: min_company_size
+    type: number
+    required: false
+    label:
+      en_US: "Fewest employees"
+    human_description:
+      en_US: "Fewest employees the provider's LinkedIn size band starts at (11: 11-50 and up); a provider of unknown size is left out. Any when left out."
+    llm_description: "Fewest employees the provider's LinkedIn size band starts at (11: 11-50 and up); a provider of unknown size is left out. Any when left out."
+    form: llm
+  - name: min_reviews
+    type: number
+    required: false
+    label:
+      en_US: "Fewest reviews"
+    human_description:
+      en_US: "Fewest reviews the provider's rating stands on."
+    llm_description: "Fewest reviews the provider's rating stands on."
+    form: llm
+  - name: english_website
+    type: boolean
+    required: false
+    label:
+      en_US: "English website only"
+    human_description:
+      en_US: "true: providers whose website is in English only."
+    llm_description: "true: providers whose website is in English only."
+    form: llm
+  - name: new_only
+    type: boolean
+    required: false
+    label:
+      en_US: "New servers only"
+    human_description:
+      en_US: "true: no refurbished servers (as a server auction sells them)."
+    llm_description: "true: no refurbished servers (as a server auction sells them)."
+    form: llm
+  - name: in_stock
+    type: boolean
+    required: false
+    label:
+      en_US: "In stock only"
+    human_description:
+      en_US: "true, the default: servers out of stock left out, as a server is asked for to be ordered. false: sold-out servers too, after every one in stock, each saying in_stock false."
+    llm_description: "true, the default: servers out of stock left out, as a server is asked for to be ordered. false: sold-out servers too, after every one in stock, each saying in_stock false."
+    form: llm
+  - name: providers
+    type: string
+    required: false
+    label:
+      en_US: "Providers"
+    human_description:
+      en_US: "Providers to keep, by name, ignoring case. Any when left out. Several are written comma-separated."
+    llm_description: "Providers to keep, by name, ignoring case. Any when left out. Several are written comma-separated."
+    form: llm
+  - name: sort
+    type: select
+    required: false
+    label:
+      en_US: "Sort"
+    human_description:
+      en_US: "cpu, the default: the highest cpu_score first. price: the cheapest first."
+    llm_description: "cpu, the default: the highest cpu_score first. price: the cheapest first."
+    form: llm
+    options:
+      - value: "cpu"
+        label:
+          en_US: "cpu"
+      - value: "price"
+        label:
+          en_US: "price"
+  - name: limit
+    type: number
+    required: false
+    label:
+      en_US: "How many"
+    human_description:
+      en_US: "How many servers to give, 1 to 50. 10 when left out."
+    llm_description: "How many servers to give, 1 to 50. 10 when left out."
+    form: llm
+  - name: offset
+    type: number
+    required: false
+    label:
+      en_US: "Skip"
+    human_description:
+      en_US: "How many found servers to skip first, for the next page."
+    llm_description: "How many found servers to skip first, for the next page."
+    form: llm
+extra:
+  python:
+    source: tools/find_servers.py
