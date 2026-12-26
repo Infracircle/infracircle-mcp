@@ -1,0 +1,42 @@
+# Publishes n8n/ (n8n-nodes-infracircle) to npm with a provenance statement,
+# which n8n requires of every verified community node, on a tag n8n-v<version>.
+# npm accepts it either from this workflow as a trusted publisher (npm's
+# package settings: repository Infracircle/infracircle-mcp, workflow
+# n8n-publish.yml) or with an NPM_TOKEN secret.
+name: Publish n8n node
+
+on:
+  push:
+    tags:
+      - 'n8n-v*.*.*'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    defaults:
+      run:
+        working-directory: n8n
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 'lts/*'
+          cache: 'npm'
+          cache-dependency-path: n8n/package-lock.json
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: The tag is the package's version
+        run: test "n8n-v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+
+      - name: Publish
+        run: npm publish --provenance --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
