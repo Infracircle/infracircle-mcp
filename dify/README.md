@@ -36,7 +36,7 @@ One provider by name, as `find_servers` gives it: its rating and reviews, the up
 
 Posts the user's server request on the [infracircle forum](https://infracircle.dev/community), where bare metal providers answer it with their own offers, often a better deal than the listed prices. It takes the user's own email (required), their name if they give it, the specs they need for one server (cores, RAM, storage, disk type, speed, transfer, location, budget and the rest, each with a default) and anything else in a note.
 
-It emails the user one link and answers at once. Nothing is posted until they open the link and press Post; the request then goes up under their name, on a forum account made for them if they have none, and it is public. Tell the user both: check your email to post it, and it goes up public. One email an address every 5 minutes.
+It emails the user one link and answers at once. Nothing is posted until they open the link and press Post my request; the request then goes up under their name, on a forum account made for them if they have none, and it is public. Tell the user both: check your email to post it, and it goes up public. One email an address every 5 minutes.
 
 ## Example
 

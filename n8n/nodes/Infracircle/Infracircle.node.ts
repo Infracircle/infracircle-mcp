@@ -103,7 +103,7 @@ export class Infracircle implements INodeType {
 						name: 'Create',
 						value: 'create',
 						action: 'Make a server request',
-						description: "Posts the user's server request on the infracircle forum, where bare metal providers answer it with their own offers, often a better deal than the listed prices: the specs the user needs, one server, and anything else in note. Call it only when the user asks to post one, with their own email, and their name if they give it, never made up. It emails the user one link and answers at once: the request goes up when they open the link and press Post, under their name on a forum account made for them if they have none, and it is public. Say both to the user: check your email to post it, and it goes up public. Free, no key",
+						description: "Posts the user's server request on the infracircle forum, where bare metal providers answer it with their own offers, often a better deal than the listed prices: the specs the user needs, one server, and anything else in note. Call it only when the user asks to post one, with their own email, and their name if they give it, never made up. It emails the user one link and answers at once: the request goes up when they open the link and press Post my request, under their name on a forum account made for them if they have none, and it is public. Say both to the user: check your email to post it, and it goes up public. Free, no key",
 						routing: {
 							request: {
 								method: 'POST',

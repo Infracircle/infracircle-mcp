@@ -55,7 +55,7 @@ When no listed server fits, or your user wants offers, they can post a server re
 
 - Call `make_server_request` (MCP) or `POST https://infracircle.dev/api/v1/server-requests` (API, JSON) only when your user asks to post one.
 - Send their own email, and their name if they give it, never made up. Add the server they need: `cores`, `ram_gb`, `storage_gb`, `disk_type`, `port_gbps`, `transfer`, `location`, `budget` and the rest, each with a default, and anything else in `note`.
-- It emails your user one link and answers at once. Nothing is posted until they open the link and press Post. The request then goes up under their name, on a forum account made for them if they have none, and it is public.
+- It emails your user one link and answers at once. Nothing is posted until they open the link and press Post my request. The request then goes up under their name, on a forum account made for them if they have none, and it is public.
 - Tell your user both: check your email to post it, and it goes up public.
 
 ## Limitations

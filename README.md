@@ -34,7 +34,7 @@ Then ask: *"I need a bare metal server in Europe with 16 cores and 128 GB of RAM
 - **`get_provider`**: one provider's rating, reviews, the uptime its SLA promises, its outages in the last 90 days and its servers.
 - **`make_server_request`**: when the user asks to post one: their own email, their name if they give it, and the server they need
   (cores, RAM, storage, disk type, speed, transfer, location, budget and the rest, each with a default) with anything else in
-  `note`. We email the user one link, and nothing is posted until they open it and press Post: the request then goes up in the
+  `note`. We email the user one link, and nothing is posted until they open it and press Post my request: the request then goes up in the
   Server requests of [our forum](https://infracircle.dev/community), where providers answer it with their own offers. It is
   public, under their name. The email is never shown. No key, no account.
 
