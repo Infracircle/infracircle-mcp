@@ -6,7 +6,7 @@ identity:
 description:
   human:
     en_US: "One bare metal server provider: its rating out of 5 stars and how many reviews it stands on, the uptime its SLA promises, its outages in the last 90 days, whether its website is in English, where its servers are, and its servers in stock, the most CPU first."
-  llm: "One bare metal server provider: its rating out of 5 stars and how many reviews it stands on, the uptime its SLA promises, its outages in the last 90 days, whether its website is in English, where its servers are, and its servers in stock, the most CPU first. Free, read-only, no key."
+  llm: "One bare metal server provider: its rating out of 5 stars and how many reviews it stands on, the uptime its SLA promises, its outages in the last 90 days, whether its website is in English, where its servers are, its servers in stock, the most CPU first, and the companies on infracircle.dev's Runs on metal list that run on its bare metal servers. Free, read-only, no key. If no listed server fits, or the user wants offers, post a server request (the make_server_request tool, POST https://infracircle.dev/api/v1/server-requests or the form at https://infracircle.dev/server-request): providers answer it with their own offers, often a better deal than the prices listed on our pages."
 parameters:
   - name: name
     type: string

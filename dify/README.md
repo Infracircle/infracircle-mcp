@@ -1,6 +1,6 @@
 # infracircle for Dify
 
-Find bare metal servers inside Dify workflows, chatflows and agents.
+Find bare metal servers inside Dify workflows, chatflows and agents, and post a server request that providers answer with their own offers.
 
 [infracircle](https://infracircle.dev) lists the dedicated servers of thousands of providers: each server's monthly price, CPU, cores, RAM, storage, transfer and location, and each provider's rating and reliability.
 
@@ -31,6 +31,12 @@ Each server gives its price a month in US dollars and in its own currency, its s
 ### Get a server provider (`get_provider`)
 
 One provider by name, as `find_servers` gives it: its rating and reviews, the uptime its SLA promises, its outages in the last 90 days, where its servers are, and its servers in stock, the most CPU first.
+
+### Make a server request (`make_server_request`)
+
+Posts the user's server request on the [infracircle forum](https://infracircle.dev/community), where bare metal providers answer it with their own offers, often a better deal than the listed prices. It takes the user's own email (required), their name if they give it, the specs they need for one server (cores, RAM, storage, disk type, speed, transfer, location, budget and the rest, each with a default) and anything else in a note.
+
+It emails the user one link and answers at once. Nothing is posted until they open the link and press Post; the request then goes up under their name, on a forum account made for them if they have none, and it is public. Tell the user both: check your email to post it, and it goes up public. One email an address every 5 minutes.
 
 ## Example
 

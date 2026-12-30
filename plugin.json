@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "infracircle",
-  "version": "1.0.1",
-  "description": "Find bare metal servers: prices, specs, locations and provider ratings of dedicated servers.",
+  "version": "1.0.2",
+  "description": "Find bare metal servers: prices, specs, locations and provider ratings of dedicated servers, and post a server request that providers answer with their own offers.",
   "author": {
     "name": "infracircle",
     "email": "wayne@infracircle.dev",
@@ -27,7 +27,8 @@
         "category": "Developer Tools",
         "capabilities": [
           "Find bare metal servers by specs, budget and place",
-          "Show a hosting provider's rating, uptime and servers"
+          "Show a hosting provider's rating, uptime and servers",
+          "Post a server request that providers answer with their own offers"
         ],
         "websiteURL": "https://infracircle.dev",
         "supportURL": "https://infracircle.dev/docs#talk-to-us",
@@ -36,7 +37,8 @@
         "defaultPrompt": [
           "Find a dedicated server in Europe with 16 cores for under $200 a month.",
           "What's the cheapest bare metal server with 128 GB of RAM?",
-          "Is Hetzner a reliable dedicated server provider?"
+          "Is Hetzner a reliable dedicated server provider?",
+          "Post a server request for a 32-core server with 256 GB of RAM in Europe."
         ],
         "brandColor": "#185C37",
         "composerIcon": "./assets/logo.png",

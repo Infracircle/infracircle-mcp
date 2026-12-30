@@ -32,10 +32,11 @@ Then ask: *"I need a bare metal server in Europe with 16 cores and 128 GB of RAM
   `regions`, `disk_types`, `ecc`, `arch`, `cpu`, and more. Every argument is optional, and it adds no filter of its own beyond servers
   in stock. The most CPU comes first (PassMark's CPU Mark); `sort: "price"` gives the cheapest first.
 - **`get_provider`**: one provider's rating, reviews, the uptime its SLA promises, its outages in the last 90 days and its servers.
-- **`make_server_request`**: when no listed server fits, or the user wants offers: the user's email, a title and what they need
-  (cores, RAM, storage, transfer, location, budget). We email the user one link, and nothing is posted until they open it and press
-  Post: the request then goes up in the Server requests of [our forum](https://infracircle.dev/community), where providers answer it
-  with their offers. The email is never shown. No key, no account.
+- **`make_server_request`**: when the user asks to post one: their own email, their name if they give it, and the server they need
+  (cores, RAM, storage, disk type, speed, transfer, location, budget and the rest, each with a default) with anything else in
+  `note`. We email the user one link, and nothing is posted until they open it and press Post: the request then goes up in the
+  Server requests of [our forum](https://infracircle.dev/community), where providers answer it with their own offers. It is
+  public, under their name. The email is never shown. No key, no account.
 
 Each server comes with its price a month in US dollars and in its own currency, its specs and its order page at its provider.
 

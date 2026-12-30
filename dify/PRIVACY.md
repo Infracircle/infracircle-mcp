@@ -4,9 +4,11 @@ This plugin connects Dify to [infracircle](https://infracircle.dev), a search of
 
 ## What the plugin sends, and where
 
-The plugin contacts one host, `https://infracircle.dev`, over HTTPS. Each tool run sends the tool's filters (such as cores, RAM, a budget, countries or a provider's name) and nothing else.
+The plugin contacts one host, `https://infracircle.dev`, over HTTPS. Each search sends the tool's filters (such as cores, RAM, a budget, countries or a provider's name) and nothing else.
 
-It sends no key, no account, no conversation, no prompt, no file and nothing about the people using your Dify app. If your workflow or agent puts a user's own words into a filter, those words are sent as that filter.
+A server request (`make_server_request`) sends what the request is made of: the specs, the note, the email address and the name given to it. infracircle emails that address one link, and nothing else ever goes to it. Nothing is posted until the person opens the link and presses Post; the request then goes up public on the infracircle forum under their name. The email address is never shown.
+
+It sends no key, no account, no conversation, no prompt, no file and nothing about the people using your Dify app. If your workflow or agent puts a user's own words into a field, those words are sent as that field.
 
 No data goes to any third party. The plugin has no analytics, telemetry or tracking.
 
@@ -22,7 +24,7 @@ The requests come from your Dify server (or Dify Cloud), so the IP address infra
 
 ## The data returned
 
-Results are servers that providers publish on their own sites: prices, specs, locations and order links. They are not personal data about your users.
+Search results are servers that providers publish on their own sites: prices, specs, locations and order links. They are not personal data about your users.
 
 ## Contact
 

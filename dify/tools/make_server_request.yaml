@@ -1,0 +1,467 @@
+identity:
+  name: make_server_request
+  author: infracircle
+  label:
+    en_US: "Make a server request"
+description:
+  human:
+    en_US: "Posts a server request on the infracircle forum, where bare metal providers answer it with their own offers. It emails the user one link: the request goes up, public, when they open it and press Post."
+  llm: "Posts the user's server request on the infracircle forum, where bare metal providers answer it with their own offers, often a better deal than the listed prices: the specs the user needs, one server, and anything else in note. Call it only when the user asks to post one, with their own email, and their name if they give it, never made up. It emails the user one link and answers at once: the request goes up when they open the link and press Post, under their name on a forum account made for them if they have none, and it is public. Say both to the user: check your email to post it, and it goes up public. Free, no key."
+parameters:
+  - name: email
+    type: string
+    required: true
+    label:
+      en_US: "Email"
+    human_description:
+      en_US: "The user's own email address: the link that posts the request goes there, and nothing else ever does."
+    llm_description: "The user's own email address: the link that posts the request goes there, and nothing else ever does."
+    form: llm
+  - name: name
+    type: string
+    required: false
+    label:
+      en_US: "Name"
+    human_description:
+      en_US: "The user's own name, as the forum shows it on the request; left out, the emailed link asks it (a name we already hold for this address is kept instead)."
+    llm_description: "The user's own name, as the forum shows it on the request; left out, the emailed link asks it (a name we already hold for this address is kept instead)."
+    form: llm
+  - name: cores
+    type: select
+    required: false
+    label:
+      en_US: "CPU cores"
+    human_description:
+      en_US: "Fewest CPU cores. 16 when left out."
+    llm_description: "Fewest CPU cores. 16 when left out."
+    form: llm
+    default: "16"
+    options:
+      - value: "4"
+        label:
+          en_US: "4"
+      - value: "8"
+        label:
+          en_US: "8"
+      - value: "16"
+        label:
+          en_US: "16"
+      - value: "32"
+        label:
+          en_US: "32"
+      - value: "64"
+        label:
+          en_US: "64"
+      - value: "128"
+        label:
+          en_US: "128"
+  - name: ram_gb
+    type: select
+    required: false
+    label:
+      en_US: "RAM (GB)"
+    human_description:
+      en_US: "Least RAM, in GB. 64 when left out."
+    llm_description: "Least RAM, in GB. 64 when left out."
+    form: llm
+    default: "64"
+    options:
+      - value: "16"
+        label:
+          en_US: "16"
+      - value: "32"
+        label:
+          en_US: "32"
+      - value: "64"
+        label:
+          en_US: "64"
+      - value: "128"
+        label:
+          en_US: "128"
+      - value: "256"
+        label:
+          en_US: "256"
+      - value: "512"
+        label:
+          en_US: "512"
+      - value: "1024"
+        label:
+          en_US: "1024"
+      - value: "2048"
+        label:
+          en_US: "2048"
+  - name: ecc
+    type: select
+    required: false
+    label:
+      en_US: "ECC RAM"
+    human_description:
+      en_US: "Either when left out."
+    llm_description: "Either when left out."
+    form: llm
+    default: "Either"
+    options:
+      - value: "Yes"
+        label:
+          en_US: "Yes"
+      - value: "No"
+        label:
+          en_US: "No"
+      - value: "Either"
+        label:
+          en_US: "Either"
+  - name: storage_gb
+    type: select
+    required: false
+    label:
+      en_US: "Storage (GB)"
+    human_description:
+      en_US: "Least storage, in GB. 2000 when left out."
+    llm_description: "Least storage, in GB. 2000 when left out."
+    form: llm
+    default: "2000"
+    options:
+      - value: "500"
+        label:
+          en_US: "500"
+      - value: "1000"
+        label:
+          en_US: "1000"
+      - value: "2000"
+        label:
+          en_US: "2000"
+      - value: "4000"
+        label:
+          en_US: "4000"
+      - value: "8000"
+        label:
+          en_US: "8000"
+      - value: "16000"
+        label:
+          en_US: "16000"
+      - value: "32000"
+        label:
+          en_US: "32000"
+      - value: "64000"
+        label:
+          en_US: "64000"
+  - name: storage_counted
+    type: select
+    required: false
+    label:
+      en_US: "Storage counted"
+    human_description:
+      en_US: "Usable: the space left after RAID. Raw: every disk added up. Usable when left out."
+    llm_description: "Usable: the space left after RAID. Raw: every disk added up. Usable when left out."
+    form: llm
+    default: "Usable"
+    options:
+      - value: "Usable"
+        label:
+          en_US: "Usable"
+      - value: "Raw"
+        label:
+          en_US: "Raw"
+  - name: raid
+    type: select
+    required: false
+    label:
+      en_US: "RAID"
+    human_description:
+      en_US: "Any when left out."
+    llm_description: "Any when left out."
+    form: llm
+    default: "Any"
+    options:
+      - value: "None"
+        label:
+          en_US: "None"
+      - value: "RAID 0"
+        label:
+          en_US: "RAID 0"
+      - value: "RAID 1"
+        label:
+          en_US: "RAID 1"
+      - value: "RAID 5"
+        label:
+          en_US: "RAID 5"
+      - value: "RAID 6"
+        label:
+          en_US: "RAID 6"
+      - value: "RAID 10"
+        label:
+          en_US: "RAID 10"
+      - value: "Any"
+        label:
+          en_US: "Any"
+  - name: disk_type
+    type: select
+    required: false
+    label:
+      en_US: "Disk type"
+    human_description:
+      en_US: "NVMe when left out."
+    llm_description: "NVMe when left out."
+    form: llm
+    default: "NVMe"
+    options:
+      - value: "NVMe"
+        label:
+          en_US: "NVMe"
+      - value: "SATA SSD"
+        label:
+          en_US: "SATA SSD"
+      - value: "HDD"
+        label:
+          en_US: "HDD"
+      - value: "Any"
+        label:
+          en_US: "Any"
+  - name: port_gbps
+    type: select
+    required: false
+    label:
+      en_US: "Speed (Gbps)"
+    human_description:
+      en_US: "Network speed, in Gbps. 1 when left out."
+    llm_description: "Network speed, in Gbps. 1 when left out."
+    form: llm
+    default: "1"
+    options:
+      - value: "1"
+        label:
+          en_US: "1"
+      - value: "10"
+        label:
+          en_US: "10"
+      - value: "25"
+        label:
+          en_US: "25"
+      - value: "40"
+        label:
+          en_US: "40"
+      - value: "100"
+        label:
+          en_US: "100"
+  - name: transfer
+    type: select
+    required: false
+    label:
+      en_US: "Transfer a month"
+    human_description:
+      en_US: "Transfer a month. 30 TB when left out."
+    llm_description: "Transfer a month. 30 TB when left out."
+    form: llm
+    default: "30 TB"
+    options:
+      - value: "10 TB"
+        label:
+          en_US: "10 TB"
+      - value: "30 TB"
+        label:
+          en_US: "30 TB"
+      - value: "100 TB"
+        label:
+          en_US: "100 TB"
+      - value: "Unmetered"
+        label:
+          en_US: "Unmetered"
+  - name: location
+    type: select
+    required: false
+    label:
+      en_US: "Location"
+    human_description:
+      en_US: "Where the server is. Anywhere when left out."
+    llm_description: "Where the server is. Anywhere when left out."
+    form: llm
+    default: "Anywhere"
+    options:
+      - value: "Anywhere"
+        label:
+          en_US: "Anywhere"
+      - value: "Europe"
+        label:
+          en_US: "Europe"
+      - value: "North America"
+        label:
+          en_US: "North America"
+      - value: "Latin America"
+        label:
+          en_US: "Latin America"
+      - value: "Asia"
+        label:
+          en_US: "Asia"
+      - value: "Middle East"
+        label:
+          en_US: "Middle East"
+      - value: "Oceania"
+        label:
+          en_US: "Oceania"
+      - value: "Africa"
+        label:
+          en_US: "Africa"
+  - name: users
+    type: select
+    required: false
+    label:
+      en_US: "Where your users are"
+    human_description:
+      en_US: "Near the server when left out."
+    llm_description: "Near the server when left out."
+    form: llm
+    default: "Near the server"
+    options:
+      - value: "Near the server"
+        label:
+          en_US: "Near the server"
+      - value: "In several regions"
+        label:
+          en_US: "In several regions"
+      - value: "All over the world"
+        label:
+          en_US: "All over the world"
+  - name: delivery
+    type: select
+    required: false
+    label:
+      en_US: "Delivery"
+    human_description:
+      en_US: "In stock is ready in a day or two, built to order can take weeks. Either when left out."
+    llm_description: "In stock is ready in a day or two, built to order can take weeks. Either when left out."
+    form: llm
+    default: "Either"
+    options:
+      - value: "In stock"
+        label:
+          en_US: "In stock"
+      - value: "Built to order"
+        label:
+          en_US: "Built to order"
+      - value: "Either"
+        label:
+          en_US: "Either"
+  - name: budget
+    type: select
+    required: false
+    label:
+      en_US: "Budget a month"
+    human_description:
+      en_US: "$200 to $500 when left out."
+    llm_description: "$200 to $500 when left out."
+    form: llm
+    default: "$200 to $500"
+    options:
+      - value: "Under $50"
+        label:
+          en_US: "Under $50"
+      - value: "$50 to $100"
+        label:
+          en_US: "$50 to $100"
+      - value: "$100 to $200"
+        label:
+          en_US: "$100 to $200"
+      - value: "$200 to $500"
+        label:
+          en_US: "$200 to $500"
+      - value: "$500 to $1,000"
+        label:
+          en_US: "$500 to $1,000"
+      - value: "Over $1,000"
+        label:
+          en_US: "Over $1,000"
+  - name: budget_is
+    type: select
+    required: false
+    label:
+      en_US: "Budget is"
+    human_description:
+      en_US: "Before tax when left out."
+    llm_description: "Before tax when left out."
+    form: llm
+    default: "Before tax"
+    options:
+      - value: "Before tax"
+        label:
+          en_US: "Before tax"
+      - value: "After tax"
+        label:
+          en_US: "After tax"
+  - name: ipv4
+    type: select
+    required: false
+    label:
+      en_US: "IPv4 addresses"
+    human_description:
+      en_US: "1 when left out."
+    llm_description: "1 when left out."
+    form: llm
+    default: "1"
+    options:
+      - value: "1"
+        label:
+          en_US: "1"
+      - value: "5"
+        label:
+          en_US: "5"
+      - value: "13"
+        label:
+          en_US: "13"
+      - value: "29"
+        label:
+          en_US: "29"
+      - value: "61"
+        label:
+          en_US: "61"
+  - name: ddos
+    type: select
+    required: false
+    label:
+      en_US: "DDoS protection"
+    human_description:
+      en_US: "Either when left out."
+    llm_description: "Either when left out."
+    form: llm
+    default: "Either"
+    options:
+      - value: "Yes"
+        label:
+          en_US: "Yes"
+      - value: "No"
+        label:
+          en_US: "No"
+      - value: "Either"
+        label:
+          en_US: "Either"
+  - name: ipmi
+    type: select
+    required: false
+    label:
+      en_US: "IPMI"
+    human_description:
+      en_US: "A remote console. Either when left out."
+    llm_description: "A remote console. Either when left out."
+    form: llm
+    default: "Either"
+    options:
+      - value: "Yes"
+        label:
+          en_US: "Yes"
+      - value: "No"
+        label:
+          en_US: "No"
+      - value: "Either"
+        label:
+          en_US: "Either"
+  - name: note
+    type: string
+    required: false
+    label:
+      en_US: "Note"
+    human_description:
+      en_US: "Anything else, in the user's words: a CPU model, IPv6, a contract length, the countries of their users."
+    llm_description: "Anything else, in the user's words: a CPU model, IPv6, a contract length, the countries of their users."
+    form: llm
+extra:
+  python:
+    source: tools/make_server_request.py

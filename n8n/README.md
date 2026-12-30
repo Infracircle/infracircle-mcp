@@ -1,6 +1,6 @@
 # n8n-nodes-infracircle
 
-infracircle's open API finds bare metal servers by cores, RAM, storage, price and place, with each provider's rating and outages. No key, no account.
+infracircle's open API finds bare metal servers by cores, RAM, storage, price and place, with each provider's rating and outages, and posts server requests that providers answer with their own offers. No key, no account.
 
 This n8n community node calls it from your workflows, and from an AI Agent as a tool.
 
@@ -16,6 +16,7 @@ None. The API is open: there is no key and no account. Your n8n needs to reach `
 
 - **Server > Get Many**: find bare metal servers for a need. Every filter is optional: cores, RAM, storage, a budget a month, countries or regions, disk types, ECC memory, CPU, port speed, transfer, provider rating, stock. The most CPU comes first, or the cheapest with **Sort**. Up to 50 servers a call; **Skip** pages on.
 - **Provider > Get**: one provider: its rating out of 5 stars and how many reviews it stands on, the uptime its SLA promises, its outages in the last 90 days, where its servers are, and its servers in stock.
+- **Server Request > Create**: posts the user's server request on the [infracircle forum](https://infracircle.dev/community), where bare metal providers answer it with their own offers, often a better deal than the listed prices. Give the user's own email, their name if they give it, and under **Server Needed** the server they need (cores, RAM, storage, disk type, speed, transfer, location, budget and the rest, each with a default) and anything else in **Note**. It emails the user one link and answers at once: nothing is posted until they open the link and press Post, and the request then goes up public under their name. As an AI Agent's tool, use it only when the user asks to post one, and tell them both: check your email to post it, and it goes up public.
 
 Each server comes with its provider, CPU, cores, RAM, storage, transfer, port speed, locations, monthly price in US dollars, stock, and its order page.
 

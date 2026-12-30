@@ -1,7 +1,7 @@
 {
 	"name": "n8n-nodes-infracircle",
 	"version": "0.1.0",
-	"description": "Find bare metal servers in n8n: prices, specs, locations and provider ratings of dedicated servers, from infracircle's open API with no key",
+	"description": "Find bare metal servers in n8n: prices, specs, locations and provider ratings of dedicated servers, and post server requests that providers answer with their own offers, from infracircle's open API with no key",
 	"license": "MIT",
 	"homepage": "https://infracircle.dev/docs/api",
 	"keywords": [
