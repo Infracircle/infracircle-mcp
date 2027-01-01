@@ -40,3 +40,6 @@ jobs:
         run: npm publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          # n8n-node's prepublishOnly refuses a publish outside its own
+          # release command unless RELEASE_MODE is set; lint and build ran above.
+          RELEASE_MODE: 'true'
